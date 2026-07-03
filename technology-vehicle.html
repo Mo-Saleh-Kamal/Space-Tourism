@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Travelling</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&family=Bellefair&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="technology-vehicle.css">
+
+
+</head>
+
+<body>
+  <div class="container">
+    <header class="header">
+      <a href="index.html" class="logo">
+        <img src="assets/shared/logo.svg" alt="logo">
+      </a>
+      <div class="header-line"></div>
+      <nav class="navbar">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html"> Home</a></li>
+          <li class="nav-item "><a href="destination-mars.html"> Destination</a></li>
+          <li class="nav-item"><a href="crew-engineer.html"> Crew</a></li>
+          <li class="nav-item active"><a href="technology-vehicle.html"> Technology</a></li>
+        </ul>
+      </nav>
+    </header>
+    <form class="form">
+    <h5 class="page-title"><span>03</span> SPACE LAUNCH 101</h5>
+    <div class="content">
+      <div class="left">
+        <div class="numbers">
+            <button type="button" class="tab-btn active" data-tech="launch">1</button>
+            <button type="button" class="tab-btn" data-tech="spaceport">2</button>
+            <button type="button" class="tab-btn" data-tech="capsule">3</button>
+        </div>
+        <div class="text">
+          <h4 id="tech-subtitle">The terminology...</h4>
+          <h1 id="tech-title">Launch Vehicle</h1>
+          <p id="tech-desc">A launch vehicle or carrier rocket is a rocket-propelled vehicle used to carry a payload from Earth's surface to space, usually to Earth orbit or beyond. Our WEB-X carrier rocket is the most powerful in operation. Standing 150 metres tall, it's quite an awe-inspiring sight on the launch pad!</p>
+        </div>
+      </div>
+      <div class="rocket"> <img
+          id="tech-img"
+          src="assets/technology/image-launch-vehicle-portrait.jpg"
+          alt="Launch Vehicle"> </div>
+    </div>
+  </div>
+  </form>
+  <script>
+  const technologyData = {
+  launch: {
+    subtitle: 'The terminology...',
+    title: 'Launch Vehicle',
+    description: 'A launch vehicle or carrier rocket is a rocket-propelled vehicle used to carry a payload from Earth\'s surface to space, usually to Earth orbit or beyond. Our WEB-X carrier rocket is the most powerful in operation. Standing 150 metres tall, it\'s quite an awe-inspiring sight on the launch pad!',
+    image: 'assets/technology/image-launch-vehicle-portrait.jpg',
+    alt: 'Launch Vehicle'
+  },
+  spaceport: {
+    subtitle: 'The terminology...',
+    title: 'Spaceport',
+    description: 'A spaceport or cosmodrome is a site for launching (or receiving) spacecraft, by analogy to the seaport for ships or airport for aircraft. Based in the famous Cape Canaveral, our spaceport is ideally situated to take advantage of the Earth’s rotation for launch.',
+    image: 'assets/technology/image-spaceport-portrait.jpg',
+    alt: 'Spaceport'
+  },
+  capsule: {
+    subtitle: 'The terminology...',
+    title: 'Space Capsule',
+    description: 'A space capsule is an often-crewed spacecraft that uses a blunt-body reentry capsule to reenter the Earth\'s atmosphere without wings. Our capsule is where you\'ll spend your time during the flight. It includes a space gym, cinema, and plenty of other activities to keep you entertained.',
+    image: 'assets/technology/image-space-capsule-portrait.jpg',
+    alt: 'Space Capsule'
+  }
+};
+
+const buttons = document.querySelectorAll('.tab-btn');
+const techSubtitle = document.getElementById('tech-subtitle');
+const techTitle = document.getElementById('tech-title');
+const techDesc = document.getElementById('tech-desc');
+const techImage = document.getElementById('tech-img');
+
+function updateTechnology(key) {
+  const data = technologyData[key];
+  if (!data) return;
+  techSubtitle.textContent = data.subtitle;
+  techTitle.textContent = data.title;
+  techDesc.textContent = data.description;
+  techImage.src = data.image;
+  techImage.alt = data.alt;
+}
+
+buttons.forEach(button => {
+  button.addEventListener('click', () => {
+    buttons.forEach((btn) => btn.classList.remove('active'));
+    button.classList.add('active');
+    updateTechnology(button.dataset.tech);
+  });
+});
+
+
+
+
+
+updateTechnology('launch');
+</script>
+</body>
+
+</html> 

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Space Travelling</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/favicon-32x32.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&family=Bellefair&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="crew-engineer.css" />
+  </head>
+  <body>
+    <div class="header-line"></div>
+    <header class="header">
+      <div class="logo">
+        <img src="assets/shared/logo.svg" alt="Space Tourism Logo" />
+      </div>
+      <div class="header-line"></div>
+      <nav class="navbar">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html"> Home</a></li>
+          <li class="nav-item">
+            <a href="destination-mars.html"> Destination</a>
+          </li>
+          <li class="nav-item active">
+            <a href="crew-engineer.html"> Crew</a>
+          </li>
+          <li class="nav-item">
+            <a href="technology-vehicle.html"> Technology</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="crew">
+      <div class="crew-text">
+        <h4>FLIGHT ENGINEER</h4>
+
+        <h1>ANOUSHEH ANSARI</h1>
+
+        <p>
+          Anousheh Ansari is an Iranian American engineer and co-founder of
+          Prodea Systems. Ansari was the fourth self-funded space tourist.
+        </p>
+
+        <div class="dots">
+          <span class="tab" data-person="anousheh"></span>
+          <span class="tab" data-person="douglas"></span>
+          <span class="tab" data-person="mark"></span>
+          <span class="tab active" data-person="victor"></span>
+        </div>
+      </div>
+
+      <div class="crew-image">
+        <img src="assets/crew/image-anousheh-ansari.png" alt="crew" />
+      </div>
+    </section>
+    <script>
+      const crewData = {
+        anousheh: {
+          name: "FLIGHT ENGINEER",
+          title: "ANOUSHEH ANSARI",
+          desc: "Anousheh Ansari is an Iranian American engineer and co-founder of Prodea Systems. Ansari was the fourth self-funded space tourist.",
+          img: "assets/crew/image-anousheh-ansari.png",
+        },
+        douglas: {
+          name: "FLIGHT ENGINEER",
+          title: "DOUGLAS HATCHETT",
+          desc: "Douglas Hatchett is an American engineer and former NASA astronaut. He served as a mission specialist on the STS-41-G mission.",
+          img: "assets/crew/image-douglas-hurley.png",
+        },
+        mark: {
+          name: "FLIGHT ENGINEER",
+          title: "MARK SHUTTLEWORTH",
+          desc: "Mark Shuttleworth is an American engineer and former NASA astronaut. He served as a mission specialist on the STS-130 mission.",
+          img: "assets/crew/image-mark-shuttleworth.png",
+        },
+        victor: {
+          name: "FLIGHT ENGINEER",
+          title: "VICTOR GLOVER",
+          desc: "Victor Glover is an American engineer and former NASA astronaut. He served as a mission specialist on the STS-130 mission.",
+          img: "assets/crew/image-victor-glover.png",
+        },
+      };
+
+      const btns = document.querySelectorAll(".tab");
+      const crewName = document.querySelector(".crew-text h4");
+      const crewTitle = document.querySelector(".crew-text h1");
+      const crewDesc = document.querySelector(".crew-text p");
+      const crewImg = document.querySelector(".crew-image img");
+
+      function changeCrewMember(personKey) {
+        const data = crewData[personKey];
+        if (data) {
+          crewName.textContent = data.name;
+          crewTitle.textContent = data.title;
+          crewDesc.textContent = data.desc;
+          crewImg.src = data.img;
+        }
+      }
+
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const person = btn.getAttribute("data-person");
+          changeCrewMember(person);
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,304 @@
+body {
+  background: url("assets/crew/background-crew-desktop.jpg") no-repeat center
+    center/cover;
+  color: white;
+  min-height: 100vh;
+  margin: 0;
+  font-family: "Barlow Condensed", sans-serif;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 2rem 0 2rem;
+  position: relative;
+}
+
+.logo img {
+  width: 48px;
+  height: auto;
+}
+.header-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.25);
+  margin-left: 2rem;
+  z-index: 2;
+  position: relative;
+  left: 20px;
+}
+.navbar {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(40px);
+  padding: 0 3rem;
+  border-radius: 20px 20px 20px 20px;
+  width: 800px;
+  font-size: 30px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-list {
+  display: flex;
+  gap: 3rem;
+  list-style: none;
+  font-size: 20px;
+}
+
+.nav-item a {
+  text-decoration: none;
+  color: white;
+  font-size: 1.25rem;
+  font-weight: bold;
+  letter-spacing: 2.7px;
+  padding: 2rem 0;
+  display: inline-block;
+  border-bottom: 3px solid transparent;
+  transition: 0.3s;
+}
+.nav-item a span {
+  font-weight: 700;
+  margin-right: 0.5rem;
+}
+
+.nav-item.active a,
+.nav-item a:hover {
+  border-bottom-color: white;
+}
+
+.crew {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 50px;
+}
+
+.crew-text {
+  width: 40%;
+}
+
+.crew-text h4 {
+  color: gray;
+  font-size: 25px;
+}
+
+.crew-text h1 {
+  font-size: 60px;
+}
+
+.crew-text p {
+  line-height: 1.8;
+  color: lightgray;
+}
+
+.crew-image img {
+  width: 400px;
+}
+
+.dots {
+  display: flex;
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.dots span {
+  width: 15px;
+  height: 15px;
+  background-color: gray;
+  border-radius: 50%;
+}
+
+.dots .active {
+  background-color: white;
+}
+
+/* 1️⃣ شاشات متوسطة (تابلت - أقل من 1024px) */
+@media (max-width: 1024px) {
+  .header {
+    padding: 1.5rem 2rem 0 2rem;
+  }
+
+  .navbar {
+    width: 80%;
+    height: 90px;
+    padding: 0 1.5rem;
+  }
+
+  .nav-list {
+    gap: 1.5rem;
+  }
+
+  .nav-item a {
+    font-size: clamp(0.7rem, 1.1vw, 1rem);
+    padding: 1.8rem 0;
+  }
+
+  /* إخفاء الخط الفاصل في التابلت */
+  .header-line {
+    display: none;
+  }
+
+  .crew {
+    flex-direction: column-reverse; /* الصورة تحت والنص فوق (أو العكس حسب ذوقك) */
+    text-align: center;
+    padding: clamp(1.5rem, 5vw, 3rem);
+    gap: 2rem;
+  }
+
+  .crew-text {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .crew-text h4 {
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    color: #a0a0a0;
+  }
+
+  .crew-text h1 {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+  }
+
+  .crew-text p {
+    max-width: 100%;
+    font-size: 1rem;
+  }
+
+  .crew-image img {
+    width: clamp(200px, 40vw, 350px);
+  }
+
+  .dots {
+    justify-content: center;
+    margin-top: 2rem;
+  }
+}
+
+/* 2️⃣ شاشات صغيرة (موبايل - أقل من 768px) */
+@media (max-width: 768px) {
+  .header {
+    padding: 1rem 1.5rem 0 1.5rem;
+  }
+
+  .navbar {
+    width: 90%;
+    height: 80px;
+    padding: 0 1rem;
+    border-radius: 16px;
+  }
+
+  .nav-list {
+    justify-content: space-evenly;
+    align-items: center;
+    gap: 35px;
+    transform: translateX(-18px);
+  }
+
+  .nav-item a {
+    justify-content: space-evenly;
+    align-items: center;
+    text-align: center;
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    padding: 1.5rem 0;
+    padding-right: 10px;
+    padding-left: 10px;
+    width: 100%;
+    border-radius: 5px;
+  }
+
+  .nav-item a:hover {
+    color: #1181c6;
+    border-bottom-color: #1181c6;
+  }
+
+  .header-line {
+    display: none;
+  }
+
+  .crew {
+    flex-direction: column-reverse;
+    padding: 1.5rem 5%;
+    gap: 1.5rem;
+  }
+
+  .crew-text {
+    width: 100%;
+  }
+
+  .crew-text h4 {
+    font-size: clamp(0.9rem, 3vw, 1.1rem);
+    letter-spacing: 2px;
+  }
+
+  .crew-text h1 {
+    font-size: clamp(1.8rem, 10vw, 3rem);
+    margin: 0.5rem 0;
+  }
+
+  .crew-text p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .crew-image img {
+    width: clamp(150px, 50vw, 220px);
+  }
+
+  .dots {
+    gap: 12px;
+    margin-top: 1.5rem;
+  }
+
+  .dots span {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* 3️⃣ شاشات صغيرة جداً (أقل من 400px) */
+@media (max-width: 400px) {
+  .navbar {
+    height: 70px;
+    padding: 0 0.5rem;
+  }
+
+  .nav-item a {
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    padding: 1rem 0;
+  }
+
+  .nav-list {
+    gap: 0.4rem;
+  }
+
+  .crew {
+    padding: 1rem 4%;
+  }
+
+  .crew-text h4 {
+    font-size: 0.8rem;
+  }
+
+  .crew-text h1 {
+    font-size: 1.6rem;
+  }
+
+  .crew-text p {
+    font-size: 0.85rem;
+  }
+
+  .crew-image img {
+    width: 130px;
+  }
+
+  .dots span {
+    width: 10px;
+    height: 10px;
+  }
+}

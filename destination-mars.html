@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Space Travelling</title>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/favicon-32x32.png"
+    />
+    <link rel="stylesheet" href="destionation.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700&family=Bellefair&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <a href="index.html" class="logo">
+        <img src="assets/shared/logo.svg" alt="logo" />
+      </a>
+      <div class="header-line"></div>
+
+      <nav class="navbar">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a href="index.html"><span></span> Home</a>
+          </li>
+          <li class="nav-item active">
+            <a href="destination-mars.html"><span></span> Destination</a>
+          </li>
+          <li class="nav-item">
+            <a href="crew-engineer.html"><span></span> Crew</a>
+          </li>
+          <li class="nav-item">
+            <a href="technology-vehicle.html"><span></span> Technology</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="content-page">
+        <h5 class="page-title"><span>01</span> PICK YOUR DESTINATION</h5>
+        <div class="destination-container">
+          <div class="destination-image">
+            <img
+              src="assets/destination/image-moon.png"
+              alt="planet"
+              id="planet-img"
+            />
+          </div>
+          <div class="destination-info">
+            <div class="tabs">
+              <button class="tab-btn active" data-planet="moon">MOON</button>
+              <button class="tab-btn" data-planet="mars">MARS</button>
+              <button class="tab-btn" data-planet="europa">EUROPA</button>
+              <button class="tab-btn" data-planet="titan">TITAN</button>
+            </div>
+            <h2 id="planet-name">Moon</h2>
+            <p id="planet-desc">
+              See our planet as you’ve never seen it before. A perfect relaxing
+              trip away from home.
+            </p>
+            <div class="stats">
+              <div>
+                <span>AVG. DISTANCE</span>
+                <span id="planet-distance">384,400 KM</span>
+              </div>
+              <div>
+                <span>EST. TRAVEL TIME</span>
+                <span id="planet-travel">3 DAYS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script>
+      const planetsData = {
+        moon: {
+          name: "Moon",
+          desc: "See our planet as you’ve never seen it before. A perfect relaxing trip away from home. Visit the ancient lunar craters and enjoy the low gravity adventure.",
+          distance: "384,400 KM",
+          travel: "3 DAYS",
+          img: "assets/destination/image-moon.png",
+        },
+        mars: {
+          name: "Mars",
+          desc: "Don't forget to pack your hiking boots. You'll need them to tackle Olympus Mons, the tallest planetary mountain in our solar system. It's two and a half times the size of Everest!",
+          distance: "225 MIL. KM",
+          travel: "9 MONTHS",
+          img: "assets/destination/image-mars.png",
+        },
+        europa: {
+          name: "Europa",
+          desc: "The smallest of the four Galilean moons orbiting Jupiter, Europa is a winter lover’s dream. With an icy crust and subsurface ocean, it’s a unique destination.",
+          distance: "628 MIL. KM",
+          travel: "3 YEARS",
+          img: "assets/destination/image-europa.png",
+        },
+        titan: {
+          name: "Titan",
+          desc: "The only moon known to have a dense atmosphere, Titan is a mysterious world of lakes and rivers of liquid methane. A truly otherworldly experience.",
+          distance: "1.6 BIL. KM",
+          travel: "7 YEARS",
+          img: "assets/destination/image-titan.png",
+        },
+      };
+
+      const btns = document.querySelectorAll(".tab-btn");
+      const planetImg = document.getElementById("planet-img");
+      const planetName = document.getElementById("planet-name");
+      const planetDesc = document.getElementById("planet-desc");
+      const planetDistance = document.getElementById("planet-distance");
+      const planetTravel = document.getElementById("planet-travel");
+
+      function changePlanet(planetKey) {
+        const data = planetsData[planetKey];
+        if (data) {
+          planetImg.src = data.img;
+          planetName.innerText = data.name;
+          planetDesc.innerText = data.desc;
+          planetDistance.innerText = data.distance;
+          planetTravel.innerText = data.travel;
+        }
+      }
+
+      btns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          btns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const planet = btn.getAttribute("data-planet");
+          changePlanet(planet);
+        });
+      });
+    </script>
+  </body>
+</html>
